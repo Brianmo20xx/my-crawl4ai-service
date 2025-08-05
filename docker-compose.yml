@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  crawl4ai:
+    # 使用官方最新的 Crawl4ai Docker 映像檔
+    image: 'reworkd/crawl4ai:latest'
+    
+    # 確保服務在意外退出後會自動重啟
+    restart: unless-stopped
+    
+    # 設定環境變數，API_KEY 的值將從 Zeabur 的設定中讀取
+    environment:
+      - API_KEY=${API_KEY}
+      
+    # 設定端口，Crawl4ai 內部運行在 8080 端口
+    # Zeabur 會自動處理外部端口，我們只需告訴它內部端口是哪個
+    ports:
+      - "8080" # Zeabur 只需要知道內部端口號即可
